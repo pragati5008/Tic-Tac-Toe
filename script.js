@@ -265,6 +265,18 @@ const checkWin = () => {
             `translate(${e[3]}vw, ${e[4]}vw) rotate(${e[5]}deg)`
         }
     })
+    let filled = 0
+
+    for(let i=0;i<boxtext.length;i++){
+        if(boxtext[i].innerText !== ""){
+            filled++
+        }
+    }
+
+    if(filled === 9 && !gameover){
+        document.querySelector(".info").innerText = "Game Draw 🤝"
+        gameover = true
+    }
 }
 
 
